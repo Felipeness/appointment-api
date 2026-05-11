@@ -1,5 +1,18 @@
 # 🏥 Appointment API - Enterprise Healthcare System
 
+> ⚠️ **DEMO ONLY — NOT FOR PRODUCTION**
+>
+> This API has **no authentication implemented**. All endpoints are open.
+> Data shown in examples is synthetic only.
+> LGPD Art. 11 (healthcare data) compliance is the consumer's responsibility
+> if this is adapted for real use.
+>
+> Critical operational gaps to fix before any production use:
+> - Add JWT/OAuth auth (currently zero `@nestjs/jwt`)
+> - Add `UNIQUE(psychologistId, scheduledAt)` constraint (currently allows double-booking)
+> - Pass `MessageGroupId` in `SendMessageCommand` (currently generated but not passed — FIFO ordering lost)
+> - Replace `Math.random().substr(2,9)` with `crypto.randomUUID()` for `traceId` generation
+
 > **Enterprise-grade appointment scheduling system built with Clean Architecture, Domain-Driven Design, and event-driven microservices patterns.**
 
 [![Node.js](https://img.shields.io/badge/Node.js-20+-green.svg)](https://nodejs.org/)
