@@ -223,7 +223,7 @@ export class EnterpriseScheduleAppointmentUseCase {
   }
 
   private generateTraceId(): string {
-    return `trace_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
+    return `trace_${Date.now()}_${uuidv4().slice(0, 8)}`;
   }
 
   // Batch scheduling for high-volume scenarios

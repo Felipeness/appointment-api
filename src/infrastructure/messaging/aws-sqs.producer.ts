@@ -1,6 +1,7 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { SQSClient, SendMessageCommand, SendMessageCommandInput } from '@aws-sdk/client-sqs';
+import { randomUUID } from 'crypto';
 import { MessageQueue } from '../../application/interfaces/message-queue.interface';
 import { CircuitBreaker } from '../../common/resilience/circuit-breaker';
 
@@ -230,11 +231,11 @@ export class AwsSqsProducer implements MessageQueue {
   }
 
   private generateMessageId(): string {
-    return `msg_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
+    return `msg_${Date.now()}_${randomUUID().slice(0, 8)}`;
   }
 
   private generateTraceId(): string {
-    return `trace_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
+    return `trace_${Date.now()}_${randomUUID().slice(0, 8)}`;
   }
 
   private chunkArray<T>(array: T[], chunkSize: number): T[][] {

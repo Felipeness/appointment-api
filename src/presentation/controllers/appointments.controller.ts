@@ -32,6 +32,7 @@ import {
   RateLimit,
   RateLimitGuard,
 } from '../../common/guards/rate-limit.guard';
+import { randomUUID } from 'crypto';
 
 @ApiTags('appointments')
 @Controller('appointments')
@@ -390,7 +391,7 @@ export class AppointmentsController {
     @Query('priority') priority?: 'high' | 'normal' | 'low',
   ) {
     const startTime = Date.now();
-    const batchId = `batch_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
+    const batchId = `batch_${Date.now()}_${randomUUID().slice(0, 8)}`;
 
     this.logger.log(`Received enterprise batch appointment request`, {
       batchId,

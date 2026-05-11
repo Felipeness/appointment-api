@@ -7,6 +7,7 @@ import {
   Logger,
 } from '@nestjs/common';
 import { Request, Response } from 'express';
+import { randomUUID } from 'crypto';
 import {
   PrismaClientKnownRequestError,
   PrismaClientValidationError,
@@ -262,7 +263,7 @@ export class GlobalExceptionFilter implements ExceptionFilter {
   }
 
   private generateCorrelationId(): string {
-    return `${Date.now()}-${Math.random().toString(36).substr(2, 9)}`;
+    return `${Date.now()}-${randomUUID().slice(0, 8)}`;
   }
 
   private safeStringify(value: unknown): string {

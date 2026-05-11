@@ -1,5 +1,6 @@
 import { Injectable, NestMiddleware, Logger } from '@nestjs/common';
 import { Request, Response, NextFunction } from 'express';
+import { randomUUID } from 'crypto';
 import helmet from 'helmet';
 
 @Injectable()
@@ -292,7 +293,7 @@ export class SecurityMiddleware implements NestMiddleware {
   }
 
   private generateRequestId(): string {
-    return Math.random().toString(36).substr(2, 9) + Date.now().toString(36);
+    return randomUUID();
   }
 
   private sanitizeHeaders(

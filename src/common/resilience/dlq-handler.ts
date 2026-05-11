@@ -1,4 +1,5 @@
 import { Injectable, Logger } from '@nestjs/common';
+import { randomUUID } from 'crypto';
 import { CircuitBreaker } from './circuit-breaker';
 
 export interface DLQMessage {
@@ -201,7 +202,7 @@ export class DeadLetterQueueHandler {
   }
 
   private generateId(): string {
-    return `dlq_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
+    return `dlq_${Date.now()}_${randomUUID().slice(0, 8)}`;
   }
 
   // Simulated storage methods - in production these would interact with AWS SQS/DynamoDB
