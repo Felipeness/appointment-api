@@ -22,9 +22,7 @@ import {
 } from '@prisma/client';
 
 @Injectable()
-export class PrismaAppointmentRepositoryAdapter
-  implements AppointmentRepositoryPort
-{
+export class PrismaAppointmentRepositoryAdapter implements AppointmentRepositoryPort {
   constructor(private readonly prisma: PrismaService) {}
 
   async save(appointment: Appointment): Promise<void> {

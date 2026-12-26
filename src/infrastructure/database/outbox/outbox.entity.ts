@@ -25,10 +25,7 @@ export class OutboxEventEntity implements OutboxEvent {
     public readonly retryCount: number = 0,
     public readonly maxRetries: number = 3,
     public readonly status:
-      | 'PENDING'
-      | 'PROCESSING'
-      | 'PROCESSED'
-      | 'FAILED' = 'PENDING',
+      'PENDING' | 'PROCESSING' | 'PROCESSED' | 'FAILED' = 'PENDING',
     public readonly error?: string,
     public readonly version: number = 1,
   ) {}

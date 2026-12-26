@@ -59,8 +59,7 @@ export class EnterpriseAppointmentConsumer {
 
       // Parse message body
       parsedMessage = JSON.parse(message.Body ?? '{}') as
-        | EnterpriseMessage
-        | AppointmentMessage;
+        EnterpriseMessage | AppointmentMessage;
 
       // Extract metadata for logging and tracing
       traceId = this.extractTraceId(message);
@@ -281,30 +280,30 @@ export class EnterpriseAppointmentConsumer {
           timestamp?: unknown;
         }
       ).id &&
-        (
-          message as {
-            id?: unknown;
-            type?: unknown;
-            version?: unknown;
-            timestamp?: unknown;
-          }
-        ).type &&
-        (
-          message as {
-            id?: unknown;
-            type?: unknown;
-            version?: unknown;
-            timestamp?: unknown;
-          }
-        ).version &&
-        (
-          message as {
-            id?: unknown;
-            type?: unknown;
-            version?: unknown;
-            timestamp?: unknown;
-          }
-        ).timestamp,
+      (
+        message as {
+          id?: unknown;
+          type?: unknown;
+          version?: unknown;
+          timestamp?: unknown;
+        }
+      ).type &&
+      (
+        message as {
+          id?: unknown;
+          type?: unknown;
+          version?: unknown;
+          timestamp?: unknown;
+        }
+      ).version &&
+      (
+        message as {
+          id?: unknown;
+          type?: unknown;
+          version?: unknown;
+          timestamp?: unknown;
+        }
+      ).timestamp,
     );
   }
 

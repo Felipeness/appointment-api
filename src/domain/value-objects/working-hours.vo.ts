@@ -5,8 +5,7 @@ export class WorkingHours {
 
   constructor(
     data:
-      | string
-      | { startTime: string; endTime: string; workingDays: number[] },
+      string | { startTime: string; endTime: string; workingDays: number[] },
   ) {
     if (typeof data === 'string') {
       const parsed = JSON.parse(
