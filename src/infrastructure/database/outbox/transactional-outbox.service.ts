@@ -128,9 +128,10 @@ export class TransactionalOutboxService {
       });
 
       // Publish to message queue
-      const messageData = typeof event.eventData === 'object' && event.eventData !== null
-        ? { ...(event.eventData as Record<string, unknown>) }
-        : {};
+      const messageData =
+        typeof event.eventData === 'object' && event.eventData !== null
+          ? { ...(event.eventData as Record<string, unknown>) }
+          : {};
 
       await this.messageProducer.sendMessage({
         ...messageData,

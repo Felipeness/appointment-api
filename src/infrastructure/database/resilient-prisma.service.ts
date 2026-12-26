@@ -71,7 +71,7 @@ export class ResilientPrismaService implements OnModuleInit {
       if (!modelProxy.findUnique) {
         throw new Error(`Method findUnique not found on model ${model}`);
       }
-      return await modelProxy.findUnique(args) as T | null;
+      return (await modelProxy.findUnique(args)) as T | null;
     });
   }
 
@@ -98,7 +98,7 @@ export class ResilientPrismaService implements OnModuleInit {
       if (!modelProxy.findMany) {
         throw new Error(`Method findMany not found on model ${model}`);
       }
-      return await modelProxy.findMany(args) as T[];
+      return (await modelProxy.findMany(args)) as T[];
     });
   }
 
@@ -122,7 +122,7 @@ export class ResilientPrismaService implements OnModuleInit {
       if (!modelProxy.create) {
         throw new Error(`Method create not found on model ${model}`);
       }
-      return await modelProxy.create(args) as T;
+      return (await modelProxy.create(args)) as T;
     });
   }
 
@@ -146,7 +146,7 @@ export class ResilientPrismaService implements OnModuleInit {
       if (!modelProxy.update) {
         throw new Error(`Method update not found on model ${model}`);
       }
-      return await modelProxy.update(args) as T;
+      return (await modelProxy.update(args)) as T;
     });
   }
 
@@ -170,7 +170,7 @@ export class ResilientPrismaService implements OnModuleInit {
       if (!modelProxy.delete) {
         throw new Error(`Method delete not found on model ${model}`);
       }
-      return await modelProxy.delete(args) as T;
+      return (await modelProxy.delete(args)) as T;
     });
   }
 

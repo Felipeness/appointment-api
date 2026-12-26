@@ -26,9 +26,7 @@ export class OutboxService {
    */
   async saveEventInTransaction(
     event: DomainEvent,
-    businessOperation: (
-      prismaTransaction: PrismaService,
-    ) => Promise<unknown>,
+    businessOperation: (prismaTransaction: PrismaService) => Promise<unknown>,
   ): Promise<void> {
     await this.prisma.$transaction(async (prisma) => {
       // Execute business operation first

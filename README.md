@@ -144,7 +144,7 @@ src/
 
 ### Pré-requisitos
 
-- [Bun](https://bun.sh/docs/installation) >= 1.0
+- [Bun](https://bun.sh/docs/installation) >= 1.4
 - [Docker](https://docs.docker.com/get-docker/) e Docker Compose
 - PostgreSQL (ou usar via Docker)
 - AWS SQS (ou LocalStack para desenvolvimento)

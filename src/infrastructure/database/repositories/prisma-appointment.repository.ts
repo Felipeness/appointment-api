@@ -122,7 +122,8 @@ export class PrismaAppointmentRepository implements AppointmentRepository {
     if (filters?.startDate ?? filters?.endDate) {
       where.scheduledAt = {};
       if (filters.startDate) {
-        (where.scheduledAt as { gte?: Date; lte?: Date }).gte = filters.startDate;
+        (where.scheduledAt as { gte?: Date; lte?: Date }).gte =
+          filters.startDate;
       }
       if (filters.endDate) {
         (where.scheduledAt as { gte?: Date; lte?: Date }).lte = filters.endDate;
